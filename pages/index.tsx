@@ -119,6 +119,7 @@ export default function Home() {
                     className="flex flex-col items-center gap-2"
                   >
                     <Image
+                    //adding the sprite pixel images
                       src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`}
                       alt={p.name}
                       width={120}
