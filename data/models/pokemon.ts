@@ -4,6 +4,8 @@
  */
 export type Pokemon = {
   // The name of the Pokemon
+  //added id for picture finding
+  id: number;
   name: string;
   // The types of the Pokemon and their order (ex. fire, water, etc.)
   // For example, if a Pokemon has two types, the type is displayed

@@ -45,6 +45,9 @@ export default function Home() {
     return colors[index % colors.length];
   };
 
+  const nameFormatter = (name: string) =>
+    name.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
   const handlePreviousPage = () => {
     if (currentPage > 1) setCurrentPage((p) => p - 1);
   };
@@ -65,16 +68,16 @@ export default function Home() {
 
   return (
     <div className="p-8 bg-black">
-      <h1 className="text-4xl text-center font-bold mb-4 text-white">Pokédex</h1>
+     <h1 className="text-4xl text-center font-bold mb-4 text-white">Pokédex</h1>
 
       {data && (
         <div>
-          {/* Pagination */}
+          {/* pagination for top */}
           <div className="flex justify-end items-center gap-4 mt-6">
             <button
               onClick={handlePreviousPage}
               disabled={currentPage === 1}
-              className={`px-6 py-2 rounded-lg font-bold transition-all duration-300 ${
+              className={`px-6 py-2 rounded-lg font-bold transition-all duration-200 ${
                 currentPage === 1
                   ? "bg-gray-600 text-gray-300"
                   : "bg-gray-50 text-black hover:bg-gradient-to-br from-sky-200 to-indigo-300 hover:scale-105"
@@ -90,7 +93,7 @@ export default function Home() {
             <button
               onClick={handleNextPage}
               disabled={currentPage === totalPages}
-              className={`px-6 py-2 rounded-lg font-bold transition-all duration-300 ${
+              className={`px-6 py-2 rounded-lg font-bold transition-all duration-200 ${
                 currentPage === totalPages
                   ? "bg-gray-600 text-gray-300"
                   : "bg-gray-50 text-black hover:bg-gradient-to-br from-sky-200 to-indigo-300 hover:scale-105"
@@ -100,14 +103,14 @@ export default function Home() {
             </button>
           </div>
 
-          {/* Grid */}
+          {/* displaying each pokemon */}
           <ul className="grid grid-cols-5 gap-10 mt-4 bg-gray-50 rounded-2xl p-4">
             {data.results.map((p, index) => {
               const id = idFromUrl(p.url);
               return (
                 <li
                   key={p.name}
-                  className={`rounded-2xl border p-4 shadow-sm hover:scale-105 transition-all duration-300 ${randomColorGenerator(
+                  className={`rounded-3xl border p-4 shadow-sm hover:scale-105 transition-all duration-200 ${randomColorGenerator(
                     index
                   )}`}
                 >
@@ -116,22 +119,51 @@ export default function Home() {
                     className="flex flex-col items-center gap-2"
                   >
                     <Image
-                      // found sprites repo: https://github.com/PokeAPI/sprites
                       src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`}
                       alt={p.name}
-                      width={100}
-                      height={100}
+                      width={120}
+                      height={120}
                     />
-                    <span className="font- font-semibold uppercase text-black">{p.name}</span>
+                    <span className="font-semibold text-black">{nameFormatter(p.name)}</span>
                   </Link>
                 </li>
               );
             })}
           </ul>
-          <div className="flex justify-end mb-4 p-8">
-            <p className="text-white">Found {data.count} Pokemon total</p>
+
+          {/* pagination for bottom*/}
+          <div className="flex justify-center items-center gap-4 mt-6 pb-10">
+            <button
+              onClick={handlePreviousPage}
+              disabled={currentPage === 1}
+              className={`px-6 py-2 rounded-lg font-bold transition-all duration-200 ${
+                currentPage === 1
+                  ? "bg-gray-600 text-gray-300"
+                  : "bg-gray-50 text-black hover:bg-gradient-to-br from-sky-200 to-indigo-300 hover:scale-105"
+              }`}
+            >
+              Previous
+            </button>
+
+            <span className="text-white font-bold">
+              {currentPage} / {totalPages}
+            </span>
+
+            <button
+              onClick={handleNextPage}
+              disabled={currentPage === totalPages}
+              className={`px-6 py-2 rounded-lg font-bold transition-all duration-200 ${
+                currentPage === totalPages
+                  ? "bg-gray-600 text-gray-300"
+                  : "bg-gray-50 text-black hover:bg-gradient-to-br from-sky-200 to-indigo-300 hover:scale-105"
+              }`}
+            >
+              Next
+            </button>
           </div>
+          
         </div>
+        
       )}
     </div>
   );
