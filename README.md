@@ -1,16 +1,28 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/wdMSXZvg)
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Pokédex — Next.js + React Query + TypeScript
 
-## Getting Started
+A modern Pokédex web application built with **Next.js**, **React Query**, and **TypeScript**.  
+This project displays Pokémon data from the public [PokeAPI](https://pokeapi.co) and demonstrates clean component structure, efficient API fetching, and responsive UI design.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Features
+- **Dynamic Data Fetching** — Retrieves Pokémon data from the PokeAPI with caching and pagination via React Query.  
+- **Responsive Design** — Fully mobile-friendly layout styled with Tailwind CSS.  
+- **Server-Side Rendering** — Uses Next.js for fast loading and SEO-friendly rendering.  
+- **TypeScript Integration** — Strong typing for reliability and easier maintenance.  
+- **Clean Architecture** — Modular components and utilities for clarity and reusability.  
+
+---
+
+## 🛠️ Tech Stack
+- **Framework:** [Next.js](https://nextjs.org/)
+- **Language:** [TypeScript](https://www.typescriptlang.org/)
+- **Data Fetching:** [React Query](https://tanstack.com/query)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+
+---
+
+## 🌐 Live Demo
+The site is deployed on Vercel and can be viewed here:
+
+👉 [https://a04-pokedex-emmacoye.vercel.app](https://a04-pokedex-emmacoye.vercel.app)
