@@ -3,6 +3,8 @@
 A modern Pokédex web application built with **Next.js**, **React Query**, and **TypeScript**.  
 This project displays Pokémon data from the public [PokeAPI](https://pokeapi.co) and demonstrates clean component structure, efficient API fetching, and responsive UI design.
 
+Developed as part of the **COMP 426: Modern Web Programming** course at the University of North Carolina at Chapel Hill.
+
 ---
 
 ## 🚀 Features
